@@ -112,6 +112,61 @@ Store your API keys in AWS Secrets Manager with the following JSON structure:
 
 ## Development
 
+### Local Development Server
+
+The easiest way to test the API locally is using the built-in Express server:
+
+```bash
+# Install dependencies
+npm install
+
+# Start the local server
+npm run dev
+```
+
+The server will start at `http://localhost:3000` with a test API key pre-configured.
+
+#### Quick Start
+
+1. Start the server in one terminal:
+   ```bash
+   npm run dev
+   ```
+
+2. Test with curl in another terminal:
+   ```bash
+   # Create a payment
+   curl -X POST http://localhost:3000/v1/payments \
+     -H "Authorization: Bearer test_api_key_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "amount": 14500,
+       "reference": "ORDER-123",
+       "description": "Test payment",
+       "return_url": "https://example.com/complete"
+     }'
+   ```
+
+3. Or run the automated API test suite:
+   ```bash
+   npm run test:api
+   ```
+
+#### Development with Auto-Reload
+
+For development with automatic server restart on file changes:
+
+```bash
+npm run dev:watch
+```
+
+#### Test API Key
+
+For local development, use this test API key:
+```
+test_api_key_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
 ### Build
 
 ```bash
@@ -262,7 +317,10 @@ govuk-pay-mock/
 │   ├── store/           # In-memory data store
 │   ├── types/           # TypeScript type definitions
 │   ├── utils/           # Utility functions
-│   └── index.ts         # Lambda handler entry point
+│   ├── index.ts         # Lambda handler entry point
+│   └── local-server.ts  # Local Express dev server
+├── scripts/
+│   └── test-api.ts      # API integration test script
 ├── tests/
 │   ├── unit/            # Unit tests
 │   └── setup.ts         # Test configuration
@@ -270,6 +328,8 @@ govuk-pay-mock/
 ├── .github/
 │   └── workflows/
 │       └── ci.yaml      # GitHub Actions workflow
+├── .env                 # Local environment config (git ignored)
+├── .env.example         # Example environment config
 ├── package.json
 ├── tsconfig.json
 ├── jest.config.js
