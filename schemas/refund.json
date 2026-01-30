@@ -1,0 +1,22 @@
+{
+  "name": "refund",
+  "version": "1.0.0",
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": ["amount"],
+    "properties": {
+      "amount": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000000,
+        "description": "The amount to refund in pence"
+      },
+      "refund_amount_available": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Expected amount available for refund (for optimistic locking)"
+      }
+    }
+  }
+}

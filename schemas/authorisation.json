@@ -1,0 +1,35 @@
+{
+  "name": "authorisation",
+  "version": "1.0.0",
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": ["one_time_token", "card_number", "cvc", "expiry_date", "cardholder_name"],
+    "properties": {
+      "one_time_token": {
+        "type": "string",
+        "description": "One-time token for this MOTO payment"
+      },
+      "card_number": {
+        "type": "string",
+        "pattern": "^[0-9]{12,19}$",
+        "description": "Card number (12-19 digits)"
+      },
+      "cvc": {
+        "type": "string",
+        "pattern": "^[0-9]{3,4}$",
+        "description": "Card verification code (3-4 digits)"
+      },
+      "expiry_date": {
+        "type": "string",
+        "pattern": "^(0[1-9]|1[0-2])/[0-9]{2}$",
+        "description": "Card expiry date in MM/YY format"
+      },
+      "cardholder_name": {
+        "type": "string",
+        "maxLength": 255,
+        "description": "Name on the card"
+      }
+    }
+  }
+}

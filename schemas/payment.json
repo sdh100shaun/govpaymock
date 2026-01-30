@@ -1,0 +1,118 @@
+{
+  "name": "payment",
+  "version": "1.0.0",
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": ["amount", "reference", "description", "return_url"],
+    "properties": {
+      "amount": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000000,
+        "description": "The amount to charge in pence"
+      },
+      "reference": {
+        "type": "string",
+        "maxLength": 255,
+        "description": "Your reference for this payment"
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 255,
+        "description": "A human-readable description of the payment"
+      },
+      "return_url": {
+        "type": "string",
+        "maxLength": 2000,
+        "format": "uri",
+        "description": "URL to redirect user after payment"
+      },
+      "email": {
+        "type": "string",
+        "format": "email",
+        "description": "Email address of the paying user"
+      },
+      "language": {
+        "type": "string",
+        "enum": ["en", "cy"],
+        "default": "en",
+        "description": "Language for the payment pages"
+      },
+      "delayed_capture": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether to delay capture of the payment"
+      },
+      "moto": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether this is a MOTO payment"
+      },
+      "metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "maxProperties": 10,
+        "description": "Custom metadata key-value pairs"
+      },
+      "prefilled_cardholder_details": {
+        "type": "object",
+        "properties": {
+          "cardholder_name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "billing_address": {
+            "$ref": "#/definitions/address"
+          }
+        }
+      },
+      "set_up_agreement": {
+        "type": "string",
+        "description": "Agreement ID to set up with this payment"
+      },
+      "agreement_id": {
+        "type": "string",
+        "description": "Agreement ID to use for this payment"
+      },
+      "authorisation_mode": {
+        "type": "string",
+        "enum": ["web", "agreement", "moto_api"],
+        "default": "web",
+        "description": "How the payment will be authorised"
+      }
+    },
+    "definitions": {
+      "address": {
+        "type": "object",
+        "required": ["line1", "city", "postcode", "country"],
+        "properties": {
+          "line1": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "line2": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "postcode": {
+            "type": "string",
+            "maxLength": 25
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2 country code"
+          }
+        }
+      }
+    }
+  }
+}
